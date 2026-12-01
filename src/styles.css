@@ -73,6 +73,8 @@ h2 { font: 400 clamp(44px, 5vw, 76px)/1.04 var(--font-display); letter-spacing: 
 .contact-choices { border-top: 1px solid #dfaa9b; }
 .contact-hours { font-size: 14px; line-height: 1.7; padding-top: 24px; }
 .contact-response { font-size: 16px; line-height: 1.7; margin-top: 12px; padding-bottom: 24px; border-bottom: 1px solid #dfaa9b; }
+.contact-email { display: block; width: fit-content; color: inherit; font-size: 16px; line-height: 1.7; padding: 20px 0; border-bottom: 1px solid #dfaa9b; }
+.contact-email:focus-visible { outline-color: var(--paper); }
 .contact-choice { color: inherit; background: none; border: 0; border-bottom: 1px solid #dfaa9b; width: 100%; text-align: left; padding: 23px 0; display: flex; justify-content: space-between; gap: 15px; align-items: center; font-size: clamp(19px, 1.7vw, 26px); }
 .contact-choice small { display: block; text-transform: uppercase; letter-spacing: .13em; font-size: 10px; font-weight: 600; margin-bottom: 9px; }
 .contact-choice:focus-visible { outline-color: var(--paper); }
@@ -87,7 +89,7 @@ h2 { font: 400 clamp(44px, 5vw, 76px)/1.04 var(--font-display); letter-spacing: 
   .button-dark:hover { background: #514034; }
   .button-outline:hover { background: var(--ink); color: var(--paper); }
   .desktop-navigation a:hover::after { width: 100%; }
-  .contact-choice:hover { color: #f7d4b5; }
+  .contact-choice:hover, .contact-email:hover { color: #f7d4b5; }
   .footer-top-link:hover { color: var(--terra); }
 }
 @media (min-width: 1700px) { .hero h1 { font-size: 140px; } }

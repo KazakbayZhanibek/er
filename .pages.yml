@@ -75,6 +75,7 @@ content:
           - { name: contactTitleSecond, label: Contacto · Título (línea 2), type: string, required: true }
           - { name: contactHours, label: Contacto · Horario, type: string, required: true }
           - { name: contactResponse, label: Contacto · Tiempo de respuesta, type: text, required: true }
+          - { name: contactEmail, label: Contacto · Correo electrónico, type: string, required: true }
           - { name: contactAudience, label: Contacto · Tipo de público, type: string, required: true }
           - { name: contactAction, label: Contacto · Botón, type: string, required: true }
           - { name: employerEyebrow, label: Empresas · Etiqueta, type: string, required: true }

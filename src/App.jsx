@@ -92,6 +92,7 @@ export function App() {
             <div className="contact-choices">
               <p className="contact-hours">{text.contactHours}</p>
               <p className="contact-response">{text.contactResponse}</p>
+              <a className="contact-email" href={`mailto:${text.contactEmail}`}>{text.contactEmail}</a>
               <button onClick={() => openIntake('candidate')} className="contact-choice"><span><small>{text.contactAudience}</small>{text.contactAction}</span><ArrowUpRight size={31} aria-hidden="true" /></button>
             </div>
           </div>
