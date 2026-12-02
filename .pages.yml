@@ -6,6 +6,12 @@ media:
     extensions: [jpg, jpeg, png, webp]
     categories: [image]
     rename: safe
+  - name: site_videos
+    label: Vídeos del sitio
+    input: public/media/uploads
+    output: media/uploads
+    extensions: [mp4]
+    rename: safe
 
 settings:
   hide: true
@@ -99,6 +105,14 @@ content:
             fields:
               - { name: title, label: Título de la tarjeta, type: string, required: true, options: { maxlength: 120 } }
               - { name: description, label: Descripción de la tarjeta, type: text, required: true, options: { maxlength: 400 } }
+              - name: video
+                label: Archivo de vídeo MP4 (opcional)
+                type: file
+                description: Sube o elige un MP4 para sustituir el vídeo actual. Deja el campo vacío para usar el vídeo original.
+                options:
+                  media: site_videos
+                  extensions: [mp4]
+                  rename: safe
               - name: poster
                 label: Imagen de portada (opcional)
                 type: image
@@ -113,6 +127,14 @@ content:
             fields:
               - { name: title, label: Título de la tarjeta, type: string, required: true, options: { maxlength: 120 } }
               - { name: description, label: Descripción de la tarjeta, type: text, required: true, options: { maxlength: 400 } }
+              - name: video
+                label: Archivo de vídeo MP4 (opcional)
+                type: file
+                description: Sube o elige un MP4 para sustituir el vídeo actual. Deja el campo vacío para usar el vídeo original.
+                options:
+                  media: site_videos
+                  extensions: [mp4]
+                  rename: safe
               - name: poster
                 label: Imagen de portada (opcional)
                 type: image

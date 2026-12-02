@@ -1,4 +1,4 @@
-export function validateVideoCards(videos, { text, image, fail }) {
+export function validateVideoCards(videos, { text, image, video, fail }) {
   // Older revisions have no card overrides and use the original video labels.
   if (videos == null) return;
   if (typeof videos !== "object" || Array.isArray(videos)) return fail("videos: grupo no válido.");
@@ -12,6 +12,7 @@ export function validateVideoCards(videos, { text, image, fail }) {
     }
     text(card.title, `videos.${name}.title`, 120);
     text(card.description, `videos.${name}.description`, 400);
+    if (card.video != null && card.video !== "") video(card.video, `videos.${name}.video`);
     if (card.poster != null && card.poster !== "") image(card.poster, `videos.${name}.poster`);
   }
 }

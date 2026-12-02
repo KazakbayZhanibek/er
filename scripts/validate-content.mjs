@@ -33,6 +33,19 @@ function image(value, label) {
   if (!existsSync(absolute)) fail(`${label}: no existe ${normalized}.`);
 }
 
+function video(value, label) {
+  text(value, label, 300);
+  if (typeof value !== "string" || !value) return;
+  const normalized = value.replace(/^\/+/, "");
+  if (!normalized.startsWith("media/uploads/") || normalized.includes("..") || /^(?:https?:|data:|javascript:)/i.test(normalized)) {
+    fail(`${label}: el vídeo debe estar dentro de public/media/uploads.`);
+    return;
+  }
+  if (path.extname(normalized).toLowerCase() !== ".mp4") fail(`${label}: el vídeo debe ser MP4.`);
+  const absolute = path.join(root, "public", normalized);
+  if (!existsSync(absolute)) fail(`${label}: no existe ${normalized}.`);
+}
+
 let content;
 const publication = JSON.parse(readFileSync(path.join(root, "src/content/publication.json"), "utf8"));
 const { announcement, page } = publication;
@@ -53,7 +66,7 @@ if (content.schemaVersion !== 2) fail("schemaVersion debe ser 2.");
 if (!content.texts || typeof content.texts !== "object") fail("Falta el grupo texts.");
 else for (const [name, value] of Object.entries(content.texts)) text(value, `texts.${name}`, name.toLowerCase().includes("description") || name.includes("Intro") || name.includes("Response") || name.includes("Tagline") ? 1600 : 220);
 
-validateVideoCards(content.videos, { text, image, fail });
+validateVideoCards(content.videos, { text, image, video, fail });
 
 if (!content.media || typeof content.media !== "object") fail("Falta el grupo media.");
 else {

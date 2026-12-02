@@ -48,6 +48,8 @@ export default function ContentSections({ onOpenIntake, content }) {
       ...original,
       title: card?.title ?? original.title,
       description: card?.description ?? original.description,
+      source: card?.video || `media/${original.file}.mp4`,
+      hasCustomVideo: Boolean(card?.video),
       poster: card?.poster || `media/${original.file}-poster.webp`,
     };
   });
@@ -79,7 +81,7 @@ export default function ContentSections({ onOpenIntake, content }) {
               <article className="section-video" key={video.number} aria-labelledby={`video-title-${video.number}`}>
                 <div className="section-video-meta">
                   <span className="section-video-number">GUÍA {video.number}</span>
-                  <span className="section-video-duration" aria-label={`Duración: ${video.seconds} segundos`}>{video.duration}</span>
+                  {!video.hasCustomVideo && <span className="section-video-duration" aria-label={`Duración: ${video.seconds} segundos`}>{video.duration}</span>}
                 </div>
                 <h3 className="section-video-title" id={`video-title-${video.number}`}>{video.title}</h3>
                 <p className="section-video-description">{video.description}</p>
@@ -91,14 +93,14 @@ export default function ContentSections({ onOpenIntake, content }) {
                   preload="none"
                   poster={contentAssetUrl(video.poster)}
                   aria-labelledby={`video-title-${video.number}`}
-                  aria-describedby={`video-language-${video.number}`}
+                  aria-describedby={video.hasCustomVideo ? undefined : `video-language-${video.number}`}
                   onPlay={(event) => pauseOtherVideos(event.currentTarget)}
                 >
-                  <source src={`${import.meta.env.BASE_URL}media/${video.file}.mp4`} type="video/mp4" />
-                  Tu navegador no puede reproducir este vídeo. <a href={`${import.meta.env.BASE_URL}media/${video.file}.mp4`}>Abrir el vídeo</a>.
+                  <source src={contentAssetUrl(video.source)} type="video/mp4" />
+                  Tu navegador no puede reproducir este vídeo. <a href={contentAssetUrl(video.source)}>Abrir el vídeo</a>.
                 </video>
-                <p className="section-video-language" id={`video-language-${video.number}`}>Español · Subtítulos integrados</p>
-                <details className="section-video-transcript">
+                {!video.hasCustomVideo && <p className="section-video-language" id={`video-language-${video.number}`}>Español · Subtítulos integrados</p>}
+                {!video.hasCustomVideo && <details className="section-video-transcript">
                   <summary className="section-video-action">
                     <span className="section-video-label-closed">Leer transcripción</span>
                     <span className="section-video-label-open">Ocultar transcripción</span>
@@ -108,7 +110,7 @@ export default function ContentSections({ onOpenIntake, content }) {
                 <div className="section-video-details">
                   {video.transcript.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                 </div>
-                </details>
+                </details>}
               </article>
             ))}
           </div>
